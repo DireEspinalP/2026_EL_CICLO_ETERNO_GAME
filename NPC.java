@@ -2,9 +2,9 @@ import java.util.Scanner;
 
 public class NPC extends PJS {
     
-    // Constructor
-    public NPC(String name, double hp, double atk, double def, boolean isAlive, double cash){
-        super(name, hp, atk, def, isAlive, cash);
+    // Constructor (ACTUALIZADO: ahora recibe escudo)
+    public NPC(String name, double hp, double atk, double def, boolean isAlive, double cash, double escudo){
+        super(name, hp, atk, def, isAlive, cash, escudo);
     }
 
     public void interactuar(Player player, Scanner sc){
@@ -55,19 +55,20 @@ public class NPC extends PJS {
                             default:
                                 System.out.println("Ingrese una opcion valida.");
                                 break;
+                        }
                     }
-                }
+                    break;
 
-            case 2:
-                // =>  Se usara el inventario del jugador
-                break;
+                case 2:
+                    // =>  Se usara el inventario del jugador
+                    break;
+                    
+                case 3:
+                    System.out.println(this.name + ": ¡Hasta luego, " + player.getName() + "!");
+                    break menu;
                 
-            case 3:
-                System.out.println(this.name + ": ¡Hasta luego, " + player.getName() + "!");
-                break menu;
-            
-            default:
-                System.out.println("Ingrese una opcion valida");
+                default:
+                    System.out.println("Ingrese una opcion valida");
             }
         } while (opc != 3);
     }
@@ -104,27 +105,4 @@ public class NPC extends PJS {
 
         return null;    
     }
-
-    /*public Arma comprarArma(Player player, Scanner sc){
-        
-        String nomWeapon;
-        
-
-
-    }*/
-
-    /* 
-    public Arma venderArma(Player player){
-        Arma item = null;
-    }
-    */
-
-    /* 
-    public Armadura venderArmadura(Player player){
-        Armadura item = null; // necesitamos item armadura 
-    }
-    */ 
-    
-
-
 }

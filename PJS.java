@@ -1,20 +1,23 @@
-public abstract class PJS{
-    // Atributos
+public abstract class PJS implements Combate {
+    // Atributos (unión de ambas ramas)
     protected String name;
     protected double hp;
     protected double atk;
     protected double def;
     protected boolean isAlive;
     protected double cash;
-    
-    // Constructor
-    public PJS(String name,double hp, double atk, double def,  boolean isAlive, double cash){
+    protected double escudo;           // <-- De la rama Incoming
+    protected double kEscudo = 50.0;   // <-- De la rama Incoming
+
+    // Constructor (con el parámetro escudo)
+    public PJS(String name, double hp, double atk, double def, boolean isAlive, double cash, double escudo){
         this.name = name;
         this.hp = hp;
         this.atk = atk;
         this.def = def;
         this.isAlive = isAlive;
         this.cash = cash;
+        this.escudo = escudo;
     }
 
     // Getters
@@ -24,6 +27,7 @@ public abstract class PJS{
     public double getDef()     {return def;}
     public boolean getIsAlive(){return isAlive;}
     public double getCash()    {return cash;}
+    public double getEscudo()  {return escudo;}
 
     // Setters
     public void setName(String name)       {this.name = name;}
@@ -32,10 +36,11 @@ public abstract class PJS{
     public void setDef(double def)         {this.def = def;}
     public void setIsAlive(boolean isAlive){this.isAlive = isAlive;}
     public void setCash(double cash)       {this.cash = cash;}
-
+    public void setEscudo(double escudo)   {this.escudo = escudo;}
 }
 
-interface Combate{ // Interfaz de combate
+// La interfaz Combate se queda igual que en tu HEAD
+interface Combate {
     public void damage(double cant);
     default void atack(Boss objetivo){}
     default void atack(Enemy objetivo){}

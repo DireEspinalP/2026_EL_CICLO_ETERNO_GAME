@@ -1,13 +1,13 @@
-public class Player extends PJS implements Combate{
+public class Player extends PJS implements Combate {
     // Atributos
     private double exp;
     private int lvl;
     private double maxhp;
     private Inventario inventario = new Inventario(Catalogo.getCatalogo());
 
-    // Constructor
-    public Player(String name ,double hp, double maxhp, double atk, double def, double exp, int lvl, boolean isAlive, double cash){  
-        super(name,hp, atk, def, isAlive, cash); 
+    // Constructor (AQUÍ ESTÁ EL CAMBIO CLAVE: incluimos 'escudo' al final)
+    public Player(String name, double hp, double maxhp, double atk, double def, double exp, int lvl, boolean isAlive, double cash, double escudo) {  
+        super(name, hp, atk, def, isAlive, cash, escudo); 
         this.exp = exp;
         this.maxhp = maxhp;
         this.lvl = lvl;
@@ -22,24 +22,40 @@ public class Player extends PJS implements Combate{
     public void setMaxHp(double maxhp) {this.maxhp = maxhp;}
     public void setExp(double exp)     {this.exp = exp;}
     public void setLvl(int lvl)        {this.lvl = lvl;}
+    public void setDef(double def)     {this.def = def;}
 
     // --- Métodos ---
-    @Override     //Resta la vida(hp) con el daño recibido, si hp <= 0 entonces muere el jugador
+    @Override
     public void damage(double cant) {
-        this.hp -= cant;
-        if (this.hp <= 0) {
-            this.hp = 0;
-            this.isAlive = false; 
+        double danoFinal = cant;
+
+        // Lógica del escudo (de la rama Incoming)
+        if (this.escudo > 0) {
+            double factorRestante = this.kEscudo / (this.escudo + this.kEscudo);
+            danoFinal = cant * factorRestante;
+            double absorbido = cant - danoFinal;
+
+            this.escudo -= absorbido;
+            if (this.escudo < 0) {
+                this.escudo = 0;
+            }
+            System.out.println("El escudo absorbió " + String.format("%.2f", absorbido) + " de daño. Escudo restante: " + String.format("%.2f", this.escudo));
         }
 
-        System.out.println("Recibiste " + cant + " de daño.");
-        System.out.println("Vida restante: " + this.hp);
-        if (this.isAlive == false) {
+        this.hp -= danoFinal;
+        if (this.hp <= 0) {
+            this.hp = 0;
+            this.isAlive = false;
+        }
+
+        System.out.println("Recibiste " + String.format("%.2f", danoFinal) + " de daño en vida.");
+        System.out.println("Vida restante: " + String.format("%.2f", this.hp));
+        if (!this.isAlive) {
             System.out.println("El jugador " + this.name + " ha perecido");
         }
     }
 
-    //Al atacar al enemigo, si muere, aparece el mensaje de entidad derrotada
+    // Ataques (de la rama HEAD)
     @Override     
     public void atack(Enemy objetivo) {
         if (!objetivo.isAlive) {
@@ -58,7 +74,6 @@ public class Player extends PJS implements Combate{
         atackBoss(objetivo);
     }
     
-    //Muestra el nombre de quien lanza y recibe el ataque 
     @Override 
     public void atackEnemy(Enemy objetivo){
         System.out.println(this.name + " lanza un ataque a " + objetivo.getName());
@@ -80,5 +95,4 @@ public class Player extends PJS implements Combate{
         System.out.printf("Defensa: %14.1f\n", this.def);
         System.out.printf("Nivel: %16d\n", this.lvl);
     }
-    
 }

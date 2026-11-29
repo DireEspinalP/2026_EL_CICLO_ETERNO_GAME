@@ -1,11 +1,10 @@
-public class Enemy extends PJS implements Combate{
+public class Enemy extends PJS {
     // Atributos
     private double exp;
     private int lvl;
 
-    // Constructor
-    public Enemy(String name, double hp, double atk, double def, double exp, int lvl, boolean isAlive, double cash){  
-        super(name, hp, atk, def, isAlive, cash); 
+    public Enemy(String name, double hp, double atk, double def, double exp, int lvl, boolean isAlive, double cash, double escudo){  
+        super(name, hp, atk, def, isAlive, cash, escudo); 
         this.exp = exp;
         this.lvl = lvl;
     }
@@ -19,7 +18,7 @@ public class Enemy extends PJS implements Combate{
     public void setLvl(int lvl)    {this.lvl = lvl;}
 
     // --- Métodos ---
-    @Override     //Resta la vida(hp) con el daño recibido, si hp <= 0 entonces muere el objetivo
+    @Override
     public void damage(double cant) {
         this.hp -= cant;
         if (this.hp <= 0) {
@@ -31,19 +30,14 @@ public class Enemy extends PJS implements Combate{
         System.out.println("Vida restante: " + this.hp);
     }
 
-    @Override     //Al atacar al jugaddor, si muere, aparece el mensaje de jugador derrotado
+    @Override
     public void atack(Player objetivo) {
         if (!objetivo.isAlive) {
-            System.out.println(objetivo.getName() + " ha sido derrotado.");
+            System.out.println("Jugador derrotado.");
             return;
         }
-        atackPlayer(objetivo);
-    }
-        
-    @Override //Muestra el nombre de quien lanza y recibe el ataque 
-    public void atackPlayer(Player objetivo){
-        System.out.println(this.name + " lanza un ataque a " + objetivo.getName());
-        objetivo.damage(this.atk);  
-    }
 
+        System.out.println(this.name + " lanza un ataque a " + objetivo.getName());
+        objetivo.damage(this.atk);
+    }
 }
