@@ -34,7 +34,12 @@ public abstract class Cofre {
                 continue ;
             }
 
-            int cantidad = (premio instanceof Consumible) ? (1 + new Random().nextInt(3)) : 1 ;
+            int cantidad ;
+            if(premio instanceof Consumible){
+                cantidad = 1 + new Random().nextInt(3);
+            } else{
+                cantidad = 1;
+            }
 
             System.out.println("  - [" + premio.getRareza() + "] " + premio.getNombre() + " x" + cantidad) ;
 

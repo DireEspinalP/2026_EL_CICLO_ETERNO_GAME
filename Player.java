@@ -14,9 +14,10 @@ public class Player extends PJS implements Combate{
     }
 
     // Getters
-    public double getMaxHp(){return maxhp;}
-    public double getExp()  {return exp;}
-    public int    getLvl()  {return lvl;}
+    public double getMaxHp()            {return maxhp;}
+    public double getExp()              {return exp;}
+    public int    getLvl()              {return lvl;}
+    public Inventario getInventario()   {return inventario;}
 
     // Setters
     public void setMaxHp(double maxhp) {this.maxhp = maxhp;}
@@ -70,6 +71,8 @@ public class Player extends PJS implements Combate{
         System.out.println(this.name + " lanza un ataque a " + objetivo.getName());
         objetivo.damage(this.atk);  
     }
+
+    
 
     @Override 
     public void stats(){

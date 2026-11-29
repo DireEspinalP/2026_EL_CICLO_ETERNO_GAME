@@ -84,7 +84,7 @@ public class NPC extends PJS {
         opc = sc.nextInt();
 
         if(opc == 1){
-            item = new Consumible("Paneton", "Curación special" , 100.0);
+            item = new Consumible("Agua", "Hidratante, lo básico", 0, Rareza.COMUN, 3.0, 15.0);
             if(player.getCash() >= 20){
                 player.setCash(player.getCash() - 20);
                 this.cash += 20;
