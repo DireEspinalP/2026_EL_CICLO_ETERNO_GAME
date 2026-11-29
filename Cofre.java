@@ -49,9 +49,18 @@ public abstract class Cofre {
 
     protected Item itemAleatorioDeRareza(Rareza r) {
         List<Item> filtrados = new ArrayList<>() ;
-        for (Item item : Catalogo.getCatalogo()) {
+        for (Item item : Catalogo.getCatalogoArmaduras()) {
             if (item.getRareza() == r) filtrados.add(item) ;
         }
+
+        for (Item item : Catalogo.getCatalogoConsumibles()) {
+            if (item.getRareza() == r) filtrados.add(item) ;
+        }
+
+        for (Item item : Catalogo.getCatalogoArmas()) {
+            if (item.getRareza() == r) filtrados.add(item) ;
+        }
+
         if (filtrados.isEmpty()) return null ;
         return filtrados.get(new Random().nextInt(filtrados.size())) ;
     }
