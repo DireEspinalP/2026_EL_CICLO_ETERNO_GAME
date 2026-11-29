@@ -52,7 +52,7 @@ public class Inventario {
             return false;
         }
 
-        // Verificador arma
+
         if (item instanceof Arma) {
             Arma nueva = (Arma) item;
 
@@ -76,7 +76,6 @@ public class Inventario {
             return true;
         }
 
-        // Verificador armadura
         if (item instanceof Armadura) {
             Armadura nueva = (Armadura) item;
 
@@ -100,7 +99,6 @@ public class Inventario {
             return true;
         }
 
-        // Consumibles
         item.usar(jugador);
         item.setCantidad(item.getCantidad() - 1);
         if (item.getCantidad() == 0) {
@@ -109,7 +107,7 @@ public class Inventario {
         return true;
     }
 
-    // "debug": muestra los objetos con cantidades
+
     public void mostrar() {
         System.out.println("=== INVENTARIO ===");
         boolean vacio = true;
