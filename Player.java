@@ -3,6 +3,7 @@ public class Player extends PJS implements Combate{
     private double exp;
     private int lvl;
     private double maxhp;
+    private Inventario inventario = new Inventario(Catalogo.getCatalogo());
 
     // Constructor
     public Player(String name ,double hp, double maxhp, double atk, double def, double exp, int lvl, boolean isAlive, double cash){  
@@ -30,7 +31,8 @@ public class Player extends PJS implements Combate{
             this.hp = 0;
             this.isAlive = false; 
         }
-        System.out.println("Recibistes " + cant + " de daño.");
+
+        System.out.println("Recibiste " + cant + " de daño.");
         System.out.println("Vida restante: " + this.hp);
         if (this.isAlive == false) {
             System.out.println("El jugador " + this.name + " ha perecido");
