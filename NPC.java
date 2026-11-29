@@ -1,5 +1,4 @@
 import java.util.Scanner;
-import java.util.Random;
 
 public class NPC extends PJS {
     
@@ -10,39 +9,67 @@ public class NPC extends PJS {
 
     public void interactuar(Player player, Scanner sc){
         int opc;
+        int itemIndex;
+        int contInv = 1;
         System.out.println(this.name + ": Hola " + player.getName() + ", mi nombre es " + this.name + ". ¿En qué te puedo ayudar?");
-        System.out.println("1. Comprarle algo");
-        System.out.println("2. Intercambiar con el/ella");
-        System.out.println("3. Despedirse");
-
-        opc = sc.nextInt();
         
+        menu:
+        
+        do {
+            System.out.println("1. Comprarle algo");
+            System.out.println("2. Intercambiar con el/ella");
+            System.out.println("3. Despedirse");
 
-        switch(opc){
-            case 1:
-                Random rand = new Random();
-                int itemIndex = rand.nextInt(4);  
+            opc = sc.nextInt();
+            sc.nextLine();
 
-                if(itemIndex == 0){
-                    System.out.println(this.name + ": Lo siento, no tengo nada para venderte en este momento.");
-                }else if(itemIndex == 1){
-                    venderConsumible(player, sc);
-                }else if(itemIndex == 2){
-                    //venderArma(player);
-                }else if(itemIndex == 3){
-                    //verderArmadura(player);
+            switch(opc){
+                case 1:
+                    //Esperar la clase inventario para hacer el conteo de objetos del NPC
+                    if (contInv == 0){
+                        System.out.println(this.name + ": Lo siento, no tengo nada para venderte en este momento.");
+                    } else {
+                        System.out.println("Elije la categoria que deseas adquirir (4 para regresar): "); 
+                        System.out.println("1: Consumible.");
+                        System.out.println("2: Arma.");
+                        System.out.println("3: Armadura.");
+                        itemIndex = sc.nextInt();
+                        sc.nextLine();
+
+                        switch (itemIndex) {
+                            case 1:
+                                venderConsumible(player, sc);
+                                break;
+                        
+                            case 2:
+                                //comprar arma
+                                break;
+                    
+                            case 3:
+                                //comprar armadura
+                                break;
+
+                            case 4:
+                                break ;
+                    
+                            default:
+                                System.out.println("Ingrese una opcion valida.");
+                                break;
+                    }
                 }
 
-                break;
             case 2:
                 // =>  Se usara el inventario del jugador
-            break;
-
-            default:
+                break;
+                
+            case 3:
                 System.out.println(this.name + ": ¡Hasta luego, " + player.getName() + "!");
-        }
-
-        
+                break menu;
+            
+            default:
+                System.out.println("Ingrese una opcion valida");
+            }
+        } while (opc != 3);
     }
 
 
@@ -77,6 +104,14 @@ public class NPC extends PJS {
 
         return null;    
     }
+
+    /*public Arma comprarArma(Player player, Scanner sc){
+        
+        String nomWeapon;
+        
+
+
+    }*/
 
     /* 
     public Arma venderArma(Player player){
