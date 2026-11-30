@@ -3,7 +3,7 @@ public class Player extends PJS implements Combate{
     private double exp;
     private int lvl;
     private double maxhp;
-    protected Inventario inventario = new Inventario(Catalogo.getCatalogoArmaduras(), Catalogo.getCatalogoConsumibles(), Catalogo.getCatalogoArmas());
+    
 
     // Constructor
     public Player(String name ,double hp, double maxhp, double atk, double def, double exp, int lvl, boolean isAlive, double cash){  
@@ -17,7 +17,7 @@ public class Player extends PJS implements Combate{
     public double getMaxHp()            {return maxhp;}
     public double getExp()              {return exp;}
     public int    getLvl()              {return lvl;}
-    public Inventario getInventario()   {return inventario;}
+    
 
     // Setters
     public void setMaxHp(double maxhp) {this.maxhp = maxhp;}

@@ -60,8 +60,38 @@ public class NPC extends PJS {
                         }
                     }
 
-                case 2:
-                    // =>  Se usara el inventario del jugador
+                case 2: // tradear
+                    if (contInv == 0) System.out.println(this.name + ": Lo siento, no tengo nada para intercambiarte en este momento.");
+                    else{
+                        System.out.println("Perfecto! ¿Qué tipo de objeto desearias intercambiar?");
+                        System.out.println("1. Consumible.");
+                        System.out.println("2. Arma.");
+                        System.out.println("3. Armadura.");
+                        itemIndex = sc.nextInt();
+                        sc.nextLine();
+
+                        switch (itemIndex) {
+                            case 1:
+                                
+                                
+                                break;
+                        
+                            case 2:
+                                
+                                
+                                break;
+                    
+                            case 3:
+                                
+                                
+                                break;
+
+                            default:
+                        }
+
+                    }    
+
+
                     break;
                 
                 case 3:
@@ -76,12 +106,14 @@ public class NPC extends PJS {
     }
 
 
+    // métodos para vender items al jugador
     public void venderConsumible(Player player, Scanner sc){
         List<Item> catalogoConsumibles = Catalogo.getCatalogoConsumibles();
         Random rand = new Random(catalogoConsumibles.size());
         int i = rand.nextInt();
 
         Item item = catalogoConsumibles.get(i);
+        this.inventario.agregarItem(item.getNombre(), 1);
         int opc;
 
         System.out.println(this.name + ": Tengo un " + item.getNombre() + ". ¿Quieres comprarlo por " + item.getValor() + " soles?");
@@ -97,6 +129,7 @@ public class NPC extends PJS {
 
                 System.out.println(player.getName() + " ha comprado un " + item.getNombre() + " por " + item.getValor() + " soles.");
                 player.inventario.agregarItem(item.getNombre(), 1);
+                this.inventario.eliminarItem(item.getNombre());
 
             }else{
                 System.out.println(player.getName() + " no tiene suficiente dinero para comprar " + item.getNombre() + ".");
@@ -116,6 +149,7 @@ public class NPC extends PJS {
         int i = rand.nextInt();
 
         Item item = catalogoArmas.get(i);
+        this.inventario.agregarItem(item.getNombre(), 1);
         int opc;
 
         System.out.println(this.name + ": Tengo un " + item.getNombre() + ". ¿Quieres comprarlo por " + item.getValor() + " soles?");
@@ -131,6 +165,7 @@ public class NPC extends PJS {
 
                 System.out.println(player.getName() + " ha comprado un " + item.getNombre() + " por " + item.getValor() + " soles.");
                 player.inventario.agregarItem(item.getNombre(), 1);
+                this.inventario.eliminarItem(item.getNombre());
 
             }else{
                 System.out.println(player.getName() + " no tiene suficiente dinero para comprar " + item.getNombre() + ".");
@@ -149,6 +184,7 @@ public class NPC extends PJS {
         int i = rand.nextInt();
 
         Item item = catalogoArmaduras.get(i);
+        this.inventario.agregarItem(item.getNombre(), 1);
         int opc;
 
         System.out.println(this.name + ": Tengo un " + item.getNombre() + ". ¿Quieres comprarlo por " + item.getValor() + " soles?");
@@ -164,6 +200,7 @@ public class NPC extends PJS {
 
                 System.out.println(player.getName() + " ha comprado un " + item.getNombre() + " por " + item.getValor() + " soles.");
                 player.inventario.agregarItem(item.getNombre(), 1);
+                this.inventario.eliminarItem(item.getNombre());
             }else{
                 System.out.println(player.getName() + " no tiene suficiente dinero para comprar " + item.getNombre() + ".");
                 item = null;
@@ -175,7 +212,76 @@ public class NPC extends PJS {
         }
     }
     
- 
+
+    // métodos para intercambiar items con el jugador
+    public void intercambiarConsumible(Player player, Scanner sc){
+        List<Item> catalogoConsumibles = Catalogo.getCatalogoConsumibles();
+        Random rand = new Random(catalogoConsumibles.size());
+        int i = rand.nextInt();
+
+        Item item = catalogoConsumibles.get(i);
+        this.inventario.agregarItem(item.getNombre(), 1);
+
+        // ...
+    }
+
+    public void intercambiarArma(Player player, Scanner sc){
+        List<Item> catalogoArmas = Catalogo.getCatalogoArmas();
+        Random rand = new Random(catalogoArmas.size());
+        int i = rand.nextInt();
+
+        Item item = catalogoArmas.get(i);
+        this.inventario.agregarItem(item.getNombre(), 1);
+
+        // ...
+    }
+
+    public void intercambiarArmadura(Player player, Scanner sc){
+        List<Item> catalogoArmaduras = Catalogo.getCatalogoArmaduras();
+        Random rand = new Random(catalogoArmaduras.size());
+        int i = rand.nextInt();
+
+        Item item = catalogoArmaduras.get(i);
+        this.inventario.agregarItem(item.getNombre(), 1);
+
+        // ...
+    }
+
+    public void trade(Player player, Item item, Scanner sc){
+
+        /*
+        Sistema:
+        inventario NPC  /   inventario Player 
+        se ofrece un item COMUN <> item COMUN del 
+        se ofrece un item RARO <> 2 items COMUNES o 1 item RARO 
+        se ofrece un item EPICO <> 3 items COMUNES o 2 items RAROS o 1 item EPICO
+        se ofrece un item LEGENDARIO <> 4 items COMUNES o 3 items RAROS o 2 items EPICOS o 1 item LEGENDARIO
+        */
+
+        int opc;
+        if(item.getRareza() == Rareza.COMUN){
+            System.out.println(this.name + ": Tengo un " + item.getNombre() + ". ¿Quieres intercambiarlo por algo de tu inventario?");
+            System.out.println("1. Aceptar");
+            System.out.println("2. Rechazar");
+            opc = sc.nextInt();
+
+            if(opc == 1){
+                System.out.println(this.name + ": Perfecto! ¿Qué objeto deseas intercambiar?");
+                player.getInventario().mostrar();
+
+                System.out.println("Ingrese el nombre del objeto que desea intercambiar:");
+                String nombreItem = sc.nextLine();
+
+                System.out.println(this.name + ": Has seleccionado " + nombreItem);
+
+                System.out.println("Ingrese la cantidad del objeto que desea intercambiar:");
+                // int cantidadItem = sc.nextInt();
+
+                
+                // ...
+            }
+        }
+    }
     
 
 

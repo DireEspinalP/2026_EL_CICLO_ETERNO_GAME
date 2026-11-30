@@ -6,6 +6,7 @@ public abstract class PJS{
     protected double def;
     protected boolean isAlive;
     protected double cash;
+    protected Inventario inventario = new Inventario(Catalogo.getCatalogoArmaduras(), Catalogo.getCatalogoConsumibles(), Catalogo.getCatalogoArmas());
     
     // Constructor
     public PJS(String name,double hp, double atk, double def,  boolean isAlive, double cash){
@@ -18,12 +19,13 @@ public abstract class PJS{
     }
 
     // Getters
-    public String getName()    {return name;}
-    public double getHp()      {return hp;}
-    public double getAtk()     {return atk;}
-    public double getDef()     {return def;}
-    public boolean getIsAlive(){return isAlive;}
-    public double getCash()    {return cash;}
+    public String getName()             {return name;}
+    public double getHp()               {return hp;}
+    public double getAtk()              {return atk;}
+    public double getDef()              {return def;}
+    public boolean getIsAlive()         {return isAlive;}
+    public double getCash()             {return cash;}
+    public Inventario getInventario()   {return inventario;}
 
     // Setters
     public void setName(String name)       {this.name = name;}
