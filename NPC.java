@@ -102,23 +102,6 @@ public class NPC extends PJS {
                     System.out.println("Ingrese una opcion valida");
                     break;
                 }
-                                System.out.println("Ingrese una opcion valida.");
-                                break;
-                        }
-                    }
-                    break;
-
-                case 2:
-                    // =>  Se usara el inventario del jugador
-                    break;
-                    
-                case 3:
-                    System.out.println(this.name + ": ¡Hasta luego, " + player.getName() + "!");
-                    break menu;
-                
-                default:
-                    System.out.println("Ingrese una opcion valida");
-            }
         } while (opc != 3);
     }
 

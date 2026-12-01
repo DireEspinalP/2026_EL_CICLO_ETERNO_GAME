@@ -1,4 +1,4 @@
-public class Enemy extends PJS {
+public class Enemy extends PJS implements Combate{
     // Atributos
     private double exp;
     private int lvl;
