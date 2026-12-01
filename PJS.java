@@ -8,8 +8,7 @@ public abstract class PJS implements Combate {
     protected double cash;
     protected Inventario inventario = new Inventario(Catalogo.getCatalogoArmaduras(), Catalogo.getCatalogoConsumibles(), Catalogo.getCatalogoArmas());
     
-    // Constructor
-    public PJS(String name,double hp, double atk, double def,  boolean isAlive, double cash){
+    //public PJS(String name,double hp, double atk, double def,  boolean isAlive, double cash){
     protected double escudo;           // <-- De la rama Incoming
     protected double kEscudo = 50.0;   // <-- De la rama Incoming
 
@@ -46,12 +45,11 @@ public abstract class PJS implements Combate {
 
 // La interfaz Combate se queda igual que en tu HEAD
 interface Combate {
-    public void damage(double cant);
+    default void damage(double cant){}
     default void atack(Boss objetivo){}
     default void atack(Enemy objetivo){}
     default void atack(Player objetivo){}
     default void atackEnemy(Enemy objetivo){}
-    default void atackPlayer(Player objetivo){}
     default void atackBoss(Boss objetivo){}
     default void stats(){}
 }

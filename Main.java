@@ -1,4 +1,4 @@
-import java.util.List;
+//import java.util.List;
 import java.util.Scanner;
 import java.util.Map;
 import java.util.HashMap;
@@ -35,17 +35,15 @@ public class Main {
         boss.heal();
 
         System.out.println(boss.getHp());
-
-        NPC npc = new NPC("Rodrigo", 100.0, 0.0, 0.0, true, 100.0);
-        npc.interactuar(player, sc);
+        
 
         Cofre cofre = new CofreComun();
         Item item = cofre.itemAleatorioDeRareza(Rareza.COMUN);
 
         // NPC: AHORA necesita el escudo al final (0.0 porque el NPC no pelea)
         NPC npc = new NPC("Rodrigo", 100.0, 0.0, 0.0, true, 100.0, 0.0);
+        npc.interactuar(player, sc);
         
-        Item item = Cofre.abrir();
         player.getInventario().agregarItem(item.getNombre(), 1);
         System.out.println("Has obtenido: " + item.getNombre() + " x" + 1);
         player.getInventario().mostrar();
@@ -62,5 +60,6 @@ public class Main {
         for (Item itemsRaros : itemsFiltrados) {
             System.out.println(itemsRaros);
         }
+        */ 
     }
 }
