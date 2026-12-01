@@ -36,6 +36,12 @@ public class Main {
 
         System.out.println(boss.getHp());
 
+        NPC npc = new NPC("Rodrigo", 100.0, 0.0, 0.0, true, 100.0);
+        npc.interactuar(player, sc);
+
+        Cofre cofre = new CofreComun();
+        Item item = cofre.itemAleatorioDeRareza(Rareza.COMUN);
+
         // NPC: AHORA necesita el escudo al final (0.0 porque el NPC no pelea)
         NPC npc = new NPC("Rodrigo", 100.0, 0.0, 0.0, true, 100.0, 0.0);
         
@@ -43,17 +49,16 @@ public class Main {
         player.getInventario().agregarItem(item.getNombre(), 1);
         System.out.println("Has obtenido: " + item.getNombre() + " x" + 1);
         player.getInventario().mostrar();
-
-        npc.interactuar(player, sc);
+        
 
         Map<Rareza, Integer> rarezaCount = new HashMap<>();
         for (int i = 0; i < 1000; i++) {
-            Rareza rareza = Cofre.elegirRareza();
+            Rareza rareza = cofre.elegirRareza();
             rarezaCount.put(rareza, rarezaCount.getOrDefault(rareza, 0) + 1);
         }
         System.out.println(rarezaCount);
 
-        List<Item> itemsFiltrados = Cofre.itemsDeRareza(Rareza.LEGENDARIO);
+        /*List<Item> itemsFiltrados = cofre.itemAleatorioDeRareza(Rareza.LEGENDARIO);
         for (Item itemsRaros : itemsFiltrados) {
             System.out.println(itemsRaros);
         }

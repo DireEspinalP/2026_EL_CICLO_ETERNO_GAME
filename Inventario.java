@@ -6,9 +6,19 @@ public class Inventario {
 
     private Map<String, Item> items;
 
-    public Inventario(List<Item> catalogo) {
+    public Inventario(List<Item> catalogoArmas, List<Item> catalogoConsumibles, List<Item> catalogoArmaduras) {
         items = new HashMap<>();
-        for (Item item : catalogo) {
+        for (Item item : catalogoArmas) {
+            item.setCantidad(0);
+            items.put(item.getNombre(), item);
+        }
+
+        for (Item item : catalogoConsumibles) {
+            item.setCantidad(0);
+            items.put(item.getNombre(), item);
+        }
+
+        for (Item item : catalogoArmaduras) {
             item.setCantidad(0);
             items.put(item.getNombre(), item);
         }
