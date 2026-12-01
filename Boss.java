@@ -5,8 +5,8 @@ public class Boss extends PJS implements Combate{
     private double bossExp;
 
     // Constructor
-    public Boss(String name, double hp, double maxHp, double healing, double atk, double def, boolean isAlive, double cash, double bossExp){
-        super(name, hp, atk, def, isAlive, cash);
+    public Boss(String name, double hp, double maxHp, double healing, double atk, double def, boolean isAlive, double cash, double bossExp, double escudo){
+        super(name, hp, atk, def, isAlive, cash, escudo);
         this.maxHp = maxHp;
         this.healing = healing;
         this.bossExp = bossExp;
@@ -45,7 +45,7 @@ public class Boss extends PJS implements Combate{
         }
     }
 
-    public void explosion(Player objetivo, double radio){ // => Ataque en area (faltaria implementar las coordenadas del jugador y del jefe para calcular la distancia)
+    public void explosion(Player objetivo, double radio){
         double radio1 = 5.0, radio2 = 10.0, radio3 = 15.0;
         boolean cerca = false, medio = false, lejos = false;
 
@@ -69,7 +69,7 @@ public class Boss extends PJS implements Combate{
         }
     }
 
-    @Override     //Resta la vida(hp) con el daño recibido, si hp <= 0 entonces muere el objetivo
+    @Override
     public void damage(double cant) {
         this.hp -= cant;
         if (this.hp <= 0) {
@@ -80,6 +80,4 @@ public class Boss extends PJS implements Combate{
         System.out.println(this.name + " recibio " + cant + " de daño.");
         System.out.println("Vida restante: " + this.hp);
     }
-
-
 }
