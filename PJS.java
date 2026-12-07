@@ -6,14 +6,14 @@ public abstract class PJS implements Combate {
     protected double def;
     protected boolean isAlive;
     protected double cash;
-    protected Inventario inventario = new Inventario(Catalogo.getCatalogoArmaduras(), Catalogo.getCatalogoConsumibles(), Catalogo.getCatalogoArmas());
+    protected Inventario inventario; // <-- De la rama Incoming
     
     //public PJS(String name,double hp, double atk, double def,  boolean isAlive, double cash){
     protected double escudo;           // <-- De la rama Incoming
     protected double kEscudo = 50.0;   // <-- De la rama Incoming
 
     // Constructor (con el parámetro escudo)
-    public PJS(String name, double hp, double atk, double def, boolean isAlive, double cash, double escudo){
+    public PJS(String name, double hp, double atk, double def, boolean isAlive, double cash, double escudo, Inventario inventario) {
         this.name = name;
         this.hp = hp;
         this.atk = atk;
@@ -21,6 +21,7 @@ public abstract class PJS implements Combate {
         this.isAlive = isAlive;
         this.cash = cash;
         this.escudo = escudo;
+        this.inventario = inventario;
     }
 
     // Getters
