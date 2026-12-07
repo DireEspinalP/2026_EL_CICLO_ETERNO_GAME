@@ -43,7 +43,7 @@ public class Player extends PJS {
             System.out.println("El escudo absorbió " + String.format("%.2f", absorbido) + " de daño. Escudo restante: " + String.format("%.2f", this.escudo));
         }
 
-        this.hp -= danoFinal;
+        this.hp -= danoFinal - (danoFinal * (this.def / 100.0));
         if (this.hp <= 0) {
             this.hp = 0;
             this.isAlive = false;

@@ -140,35 +140,6 @@ public class Catalogo{
         catalogoArmaduras.add(new Armadura("Toga de graduación", "para que egreses ya", 0, Rareza.LEGENDARIO, 0, 0));
     }
 
-    /*
-    public static Item buscarArmadura(String nombre) {
-        for (Item i : getCatalogoArmaduras()) {
-            if (i.getNombre().equals(nombre)) {
-                return i;
-            }
-        }
-        return null;
-    }
-
-    public static Item buscarConsumible(String nombre) {
-        for (Item i : getCatalogoConsumibles()) {
-            if (i.getNombre().equals(nombre)) {
-                return i;
-            }
-        }
-        return null;
-    }
-
-    public static Item buscarArma(String nombre) {
-        for (Item i : getCatalogoArmas()) {
-            if (i.getNombre().equals(nombre)) {
-                return i;
-            }
-        }
-        return null;
-    }
-    */
-
     public static Item buscarItem(String nombre) {
         for (Item i : getCatalogo()) {
             if (i.getNombre().equals(nombre)) {
