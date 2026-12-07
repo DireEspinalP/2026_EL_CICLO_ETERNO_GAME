@@ -20,7 +20,7 @@ public class Enemy extends PJS {
     // --- Métodos ---
     @Override
     public void damage(double cant) {
-        this.hp -= cant;
+        this.hp -= cant - (cant * (this.def / 100.0));
         if (this.hp <= 0) {
             this.hp = 0;
             this.isAlive = false; 

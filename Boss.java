@@ -69,9 +69,18 @@ public class Boss extends PJS {
         }
     }
 
+    public void invocar(int cantidad){
+        Enemy enemigos[] = new Enemy[cantidad];
+        for(int i = 0; i < cantidad; i++){
+            enemigos[i] = new Enemy("Cachimbo", 100.0, 10.0, 5.0, 10.0, 1, true, 20.0, 0.0, new Inventario(Catalogo.getCatalogo()));
+        }
+        
+        System.out.println("El jefe invoco " + cantidad + " enemigos.");
+    }
+
     @Override
     public void damage(double cant) {
-        this.hp -= cant;
+        this.hp -= cant - (cant * (this.def / 100.0));
         if (this.hp <= 0) {
             this.hp = 0;
             this.isAlive = false; 

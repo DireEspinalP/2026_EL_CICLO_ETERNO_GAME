@@ -11,5 +11,15 @@ public class Prueba {
 
         npc.interactuar(player,sc);
         npc1.interactuar(player,sc);
+
+        Enemy enemigo = new Enemy("Royer", 10.0, 15.0, 20.5, 15.0, 1, true, 30.0, 0.0, new Inventario(Catalogo.getCatalogo()));
+
+        enemigo.atack(player);
+        player.atack(enemigo);
+        player.atack(enemigo);
+
+
+        player.stats();
+        
     }
 }
