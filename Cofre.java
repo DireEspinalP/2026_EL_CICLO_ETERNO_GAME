@@ -45,6 +45,8 @@ public abstract class Cofre {
 
             jugador.getInventario().agregarItem(premio.getNombre(), cantidad) ;
         }
+
+        jugador.ganarExp(5.0);
     }
 
     protected Item itemAleatorioDeRareza(Rareza r) {

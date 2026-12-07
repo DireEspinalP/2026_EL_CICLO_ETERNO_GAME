@@ -107,7 +107,7 @@ public class Player extends PJS {
 
     public void ganarExp(double exp){
         this.exp += exp;
-        System.out.println(this.name + " ha ganado " + exp + " de exp.");
+        System.out.println(this.name + " has ganado " + exp + " de exp.");
 
         if(this.exp >= 100.0 && this.lvl == 1){
             this.setExp(this.exp - 100.0);
@@ -141,8 +141,6 @@ public class Player extends PJS {
         }
     }
 
-    
-
     @Override 
     public void stats(){
         System.out.println("--- Estadísticas ---");
@@ -151,5 +149,7 @@ public class Player extends PJS {
         System.out.printf("Ataque: %15.1f\n", this.atk);
         System.out.printf("Defensa: %14.1f\n", this.def);
         System.out.printf("Nivel: %16d\n", this.lvl);
+        System.out.printf("Experiencia: %10.1f\n", this.exp);
+        System.out.printf("Dinero: %14.1f\n", this.cash);
     }
 }

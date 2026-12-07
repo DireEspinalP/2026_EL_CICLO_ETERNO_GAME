@@ -1,6 +1,5 @@
 import java.util.Scanner;
 import java.util.Random;
-import java.util.List;
 
 public class NPC extends PJS {
     
@@ -165,6 +164,7 @@ public class NPC extends PJS {
                 System.out.println(player.getName() + " ha comprado un " + item.getNombre() + " por " + item.getValor() + " soles.");
                 player.inventario.agregarItem(item.getNombre(), 1);
                 this.inventario.eliminarItem(item.getNombre());
+                player.ganarExp(4.5);
 
             }else{
                 System.out.println(player.getName() + " no tiene suficiente dinero para comprar " + item.getNombre() + ".");
