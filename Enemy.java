@@ -1,10 +1,10 @@
-public class Enemy extends PJS implements Combate{
+public class Enemy extends PJS {
     // Atributos
     private double exp;
     private int lvl;
 
-    public Enemy(String name, double hp, double atk, double def, double exp, int lvl, boolean isAlive, double cash, double escudo){  
-        super(name, hp, atk, def, isAlive, cash, escudo); 
+    public Enemy(String name, double hp, double atk, double def, double exp, int lvl, boolean isAlive, double cash, double escudo, Inventario inventario){  
+        super(name, hp, atk, def, isAlive, cash, escudo, inventario); 
         this.exp = exp;
         this.lvl = lvl;
     }

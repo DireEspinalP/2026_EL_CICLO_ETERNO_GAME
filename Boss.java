@@ -1,12 +1,12 @@
-public class Boss extends PJS implements Combate{
+public class Boss extends PJS {
 
     private double maxHp;
     private double healing;
     private double bossExp;
 
     // Constructor
-    public Boss(String name, double hp, double maxHp, double healing, double atk, double def, boolean isAlive, double cash, double bossExp, double escudo){
-        super(name, hp, atk, def, isAlive, cash, escudo);
+    public Boss(String name, double hp, double maxHp, double healing, double atk, double def, boolean isAlive, double cash, double bossExp, double escudo, Inventario inventario){
+        super(name, hp, atk, def, isAlive, cash, escudo, inventario);
         this.maxHp = maxHp;
         this.healing = healing;
         this.bossExp = bossExp;

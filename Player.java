@@ -1,4 +1,4 @@
-public class Player extends PJS implements Combate {
+public class Player extends PJS {
     // Atributos
     private double exp;
     private int lvl;
@@ -6,8 +6,8 @@ public class Player extends PJS implements Combate {
     
 
     // Constructor (AQUÍ ESTÁ EL CAMBIO CLAVE: incluimos 'escudo' al final)
-    public Player(String name, double hp, double maxhp, double atk, double def, double exp, int lvl, boolean isAlive, double cash, double escudo) {  
-        super(name, hp, atk, def, isAlive, cash, escudo); 
+    public Player(String name, double hp, double maxhp, double atk, double def, double exp, int lvl, boolean isAlive, double cash, double escudo, Inventario inventario) {  
+        super(name, hp, atk, def, isAlive, cash, escudo, inventario); 
         this.exp = exp;
         this.maxhp = maxhp;
         this.lvl = lvl;
