@@ -61,6 +61,8 @@ public class Player extends PJS {
     public void atack(Enemy objetivo) {
         if (!objetivo.isAlive) {
             System.out.println("Entidad derrotada.");
+            this.ganarExp(objetivo.getExp());
+            this.setCash(this.getCash() + objetivo.getCash());
             return;
         }
         atackEnemy(objetivo);
@@ -70,6 +72,8 @@ public class Player extends PJS {
     public void atack(Boss objetivo){
         if (!objetivo.isAlive) {
             System.out.println("Jefe derrotado.");
+            this.ganarExp(objetivo.getBossExp());
+            this.setCash(this.getCash() + objetivo.getCash());
             return;
         }
         atackBoss(objetivo);
@@ -85,6 +89,56 @@ public class Player extends PJS {
     public void atackBoss(Boss objetivo){
         System.out.println(this.name + " lanza un ataque a " + objetivo.getName());
         objetivo.damage(this.atk);  
+    }
+
+    public void subirNivel(){
+        this.lvl++;
+        this.maxhp += 10.0;
+        this.hp = this.maxhp; 
+        this.atk += 2.0;
+
+        if(this.lvl == 10){
+            System.out.println("¡Felicidades! " + this.name + " haz alcanzado el nivel maximo, el nivel " + this.lvl + "!");
+            return;
+        }
+
+        System.out.println("¡Felicidades! " + this.name + " ha subido al nivel " + this.lvl + "!");
+    }
+
+    public void ganarExp(double exp){
+        this.exp += exp;
+        System.out.println(this.name + " ha ganado " + exp + " de exp.");
+
+        if(this.exp >= 100.0 && this.lvl == 1){
+            this.setExp(this.exp - 100.0);
+            this.subirNivel();
+        }else if(this.exp >= 200.0 && this.lvl == 2){
+            this.setExp(this.exp - 200.0);
+            this.subirNivel();
+        }else if(this.exp >= 300.0 && this.lvl == 3){
+            this.setExp(this.exp - 300.0);
+            this.subirNivel();
+        }else if(this.exp >= 400.0 && this.lvl == 4){
+            this.setExp(this.exp - 400.0);
+            this.subirNivel();
+        }else if(this.exp >= 500.0 && this.lvl == 5){
+            this.setExp(this.exp - 500.0);
+            this.subirNivel();
+        }else if(this.exp >= 600.0 && this.lvl == 6){
+            this.setExp(this.exp - 600.0);
+            this.subirNivel();
+        }else if(this.exp >= 700.0 && this.lvl == 7){
+            this.setExp(this.exp - 700.0);
+            this.subirNivel();
+        }else if(this.exp >= 800.0 && this.lvl == 8){
+            this.setExp(this.exp - 800.0);
+            this.subirNivel();
+        }else if(this.exp >= 900.0 && this.lvl == 9){
+            this.setExp(this.exp - 900.0);
+            this.subirNivel();
+        }else if(this.exp >= 1000.0 && this.lvl == 10){
+            this.setExp(1000.0);
+        }
     }
 
     
